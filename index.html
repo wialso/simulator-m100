@@ -708,7 +708,7 @@ function bindKnob(el){let dr=null;el.addEventListener('pointerdown',e=>{e.preven
 const KP=Body3D.M100K,ON='#ff3b30',OFF='#2b2c2e';
 const dynItems=(cells,L)=>[{t:'seg4',...KP.dig,cells,on:ON,off:OFF},...Object.keys(KP.led).map(k=>({t:'dot',x:KP.led[k][0],y:KP.led[k][1],r:.6,c:L[k]?ON:'#3a3b3e'}))];
 const K3={on:false,press:()=>{},show:()=>{},knob:()=>{}};
-const VIEWS={kp:{yaw:-.2,pit:.1,dist:178,c:[7.5,29,60]},full:{yaw:-.5,pit:.2,dist:660,c:[0,0,0]}};
+const VIEWS={kp:{yaw:0,pit:0,dist:160,c:[7.5,28.7,40]},full:{yaw:-.35,pit:.15,dist:600,c:[0,-3,0]}};
 function loadJS(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 async function boot(){if(!window.WebGLRenderingContext||!window.DecompressionStream)throw new Error('no-webgl');
  await loadJS('3d/m100-body.js');
