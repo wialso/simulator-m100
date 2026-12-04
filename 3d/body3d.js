@@ -220,21 +220,25 @@ const IS7={logo:'img/ls_electric.svg',items:[
   {t:'logo',x:0,y:-113,w:18,c:'#45494d'}
 ]};
 
-/* M100 frame A: posisi panel dari CAD + foto unit (mm, pusat body, y ke atas) */
-const M100K={x0:-31,x1:31,y0:12.3,y1:58.3,
+/* M100 frame B (0,4-0,75 kW): bentuk dari CAD, cetakan dari foto unit 0008M100 (mm, pusat body, y ke atas) */
+const M100K={x0:-31,x1:31,y0:12.2,y1:58.2,
   dig:{x:-12.2,y:43.6,w:4.3,h:7.3,gap:2.7},
-  keys:{run:[-20.75,31.7],up:[-7.7,31.7],stop:[5.25,31.7],mode:[-20.75,21.1],down:[-7.7,21.1],ent:[5.25,21.1]},ks:9.2,
-  led:{set:[-15.4,50.6],run:[-15.4,45.1],fwd:[15.6,50.6],rev:[15.6,45.1]},knob:[20,26.1]};
-const SEGON='#ff4636',SEGOFF='rgba(0,0,0,0)';
+  keys:{run:[-20.75,31.75],up:[-7.65,31.75],stop:[5.45,31.75],mode:[-20.75,20.2],down:[-7.65,20.2],ent:[5.45,20.2]},ks:9.3,
+  led:{set:[-15.4,50.6],run:[-15.4,45.1],fwd:[15.6,50.6],rev:[15.6,45.1]},knob:[20,25.8],zk:57.3,zv:65.5};
+const SEGON='#ff4636',SEGOFF='rgba(0,0,0,0)',SEGGH='#2d2826';
+const B8=[{c:'8',dp:1},{c:'8',dp:1},{c:'8',dp:1},{c:'8',dp:1}];
 function m100Items(opt){const K=M100K,o=opt||{},it=[];
+  if(o.ghost)it.push({t:'seg4',...K.dig,cells:B8,on:SEGGH,off:SEGOFF});
   if(o.display)it.push({t:'seg4',...K.dig,cells:o.display,on:SEGON,off:SEGOFF});
   const ld=o.leds||{};for(const k in K.led)if(ld[k])it.push({t:'dot',x:K.led[k][0],y:K.led[k][1],r:.6,c:SEGON});
   return it;}
 const M100X=[];
-function m100Spec(base){return {image:base+'m100-front.webp',side:{image:base+'m100-label.webp',z:-13,y:-10,w:33,h:55,xmin:40},
-  rect:{x:-42.6,y:73.5,w:85.2,h:147},ppm:10,zmin:40,nz:[.7,.9],knob:{x:20,y:26.1,g:2},
-  col:{0:[.875,.87,.84],1:[.12,.122,.13],2:[.93,.93,.91],6:[.14,.15,.16]},spec:{0:[.07,18,0],2:[.12,28,0]},items:[]}}
-const M100=m100Spec('img/');M100.items=m100Items({display:[{c:' '},{c:'0',dp:1},{c:'0'},{c:'0'}]});
+function m100Spec(base){return {image:base+'m100-front.webp',logo:base+'ls_electric.svg',
+  side:{image:base+'m100-label.webp',z:-22,y:-8,w:27.6,h:57.6,xmin:40},
+  rect:{x:-42.6,y:71.6,w:85.2,h:153.2},ppm:16,zmin:50,nz:[.7,.9],knob:{x:20,y:25.8,g:2},
+  col:{0:[.985,.97,.93],1:[.11,.112,.12],2:[.985,.975,.945],6:[.1,.1,.11]},spec:{0:[.06,16,0],1:[.35,70,0],2:[.1,24,0]},
+  items:[...m100Items({ghost:1}),{t:'logo',x:1.3,y:-73.3,w:10.2,c:'#34373a'}]}}
+const M100=m100Spec('img/');
 
 window.Body3D={mount,decals:{is7:IS7,m100:M100},seg4,M100K,M100X,m100Items,m100Spec,drawItems};
 })();
