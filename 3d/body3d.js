@@ -177,7 +177,7 @@ async function mount(canvas,opt){
   let drag=null;
   canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,t:e.pointerType};canvas.setPointerCapture(e.pointerId);});
   canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
-    v.yaw=Math.max(-lim.yaw,Math.min(lim.yaw,v.yaw+dx*.01));if(drag.t==='mouse')v.pit=Math.max(lim.p0,Math.min(lim.p1,v.pit+dy*.008));redraw();if(opt.onView)opt.onView();});
+    v.yaw=Math.max(-lim.yaw,Math.min(lim.yaw,v.yaw+dx*.01));if(drag.t==='mouse'||opt.free)v.pit=Math.max(lim.p0,Math.min(lim.p1,v.pit+dy*.008));redraw();if(opt.onView)opt.onView();});
   const up=()=>drag=null;canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
   window.addEventListener('resize',redraw);
   const api={view:v,draw,redraw,project,canvas,
