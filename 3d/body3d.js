@@ -234,7 +234,7 @@ function m100Items(opt){const K=M100K,o=opt||{},it=[];
   return it;}
 const M100X=[];
 /* nomor versi aset: ganti setiap update supaya browser tidak memakai file lama */
-const AV='?v=20261204b';
+const AV='?v=20261204c';
 function m100Spec(base){return {image:base+'m100-front.webp'+AV,logo:base+'ls_electric.svg'+AV,
   side:{image:base+'m100-label.webp'+AV,z:-22,y:-8,w:27.6,h:57.6,xmin:40},
   rect:{x:-42.6,y:71.6,w:85.2,h:153.2},ppm:16,zmin:50,nz:[.7,.9],knob:{x:20,y:25.8,g:2},
