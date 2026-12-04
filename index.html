@@ -131,7 +131,7 @@ h1{font-size:30px}.sub{font-size:15px;margin-bottom:14px}}
 @media(max-width:700px){.ab{grid-template-columns:minmax(0,1fr)}}
 .ob{min-width:30px;min-height:30px}@media(hover:none){.ob:hover{background:transparent}}.ob.kn{border-radius:50%}
 .ob.dn{background:rgba(255,255,255,.18)}
-.kp2{position:relative;width:min(420px,100%);margin:0 auto;aspect-ratio:66/49;border-radius:14px;overflow:hidden;box-shadow:0 18px 30px -20px rgba(0,0,0,.45)}
+.kp2{position:relative;width:min(420px,100%);margin:0 auto;aspect-ratio:66/50;border-radius:14px;overflow:hidden;box-shadow:0 18px 30px -20px rgba(0,0,0,.45)}
 .kp2[hidden]{display:none}.kp2 canvas{position:absolute;inset:0;width:100%;height:100%}
 .kp2 .ob{position:absolute;translate:-50% -50%;border-radius:8px}.kp2 .ob.kn{border-radius:50%}
 .bar3{flex-wrap:wrap}.bar3 .bb{display:flex;gap:8px}
@@ -704,21 +704,21 @@ function bindKnob(el){let dr=null;el.addEventListener('pointerdown',e=>{e.preven
  el.addEventListener('wheel',e=>{e.preventDefault();setKnob(S.v0/5-Math.sign(e.deltaY)*.04,true)},{passive:false});
  el.addEventListener('keydown',e=>{const d={ArrowRight:.04,ArrowUp:.04,ArrowLeft:-.04,ArrowDown:-.04}[e.key];if(d){e.preventDefault();e.stopPropagation();setKnob(S.v0/5+d,true)}})}
 
-/* ===== keypad 3D (body M100 frame A dari CAD, panel dari foto unit) ===== */
-const KP=Body3D.M100K,ON='#ff4636',OFF='rgba(0,0,0,0)';
-const dynItems=(cells,L)=>[{t:'seg4',...KP.dig,cells,on:ON,off:OFF},...Object.keys(KP.led).map(k=>({t:'dot',x:KP.led[k][0],y:KP.led[k][1],r:.6,c:L[k]?ON:OFF}))];
+/* ===== keypad 3D (body M100 frame C dari CAD) ===== */
+const KP=Body3D.M100K,ON='#ff3b30',OFF='#2b2c2e';
+const dynItems=(cells,L)=>[{t:'seg4',...KP.dig,cells,on:ON,off:OFF},...Object.keys(KP.led).map(k=>({t:'dot',x:KP.led[k][0],y:KP.led[k][1],r:.6,c:L[k]?ON:'#3a3b3e'}))];
 const K3={on:false,press:()=>{},show:()=>{},knob:()=>{}};
-const VIEWS={kp:{yaw:0,pit:0,dist:160,c:[0,35.3,46]},full:{yaw:-.4,pit:.15,dist:400,c:[0,-2,0]}};
+const VIEWS={kp:{yaw:0,pit:0,dist:160,c:[7.5,28.7,40]},full:{yaw:-.35,pit:.15,dist:600,c:[0,-3,0]}};
 function loadJS(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 async function boot(){if(!window.WebGLRenderingContext||!window.DecompressionStream)throw new Error('no-webgl');
  await loadJS('3d/m100-body.js');
- const spec={...Body3D.m100Spec('3d/'),dyn:{x:-19,y:53,w:38,h:11,zmin:44,ppm:14}};
+ const spec={...Body3D.decals.m100,items:[...Body3D.m100Items({}),...Body3D.M100X],paths:LOGO,dyn:{x:-12,y:45,w:43,h:12,zmin:63,ppm:14}};
  $('stage').hidden=false;
  const obs=[...document.querySelectorAll('#stage .ob')];
  const api=await Body3D.mount($('gl'),{data:BODY3D.m100,decal:spec,...VIEWS.kp,center:VIEWS.kp.c,lim:{yaw:1.6,p0:-.5,p1:.8},fov:.5,onDraw:place});
  function place(a){const W=a.canvas.clientWidth;if(!W)return;for(const b of obs){const k=b.dataset.k;
-   if(k==='knob'){const c=a.project(KP.knob[0],KP.knob[1],54),e=a.project(KP.knob[0]+7,KP.knob[1],54);const r=Math.max(22,Math.hypot(e[0]-c[0],e[1]-c[1]));b.style.left=c[0]+'px';b.style.top=c[1]+'px';b.style.width=b.style.height=2*r+'px';continue}
-   const p=KP.keys[k],c=a.project(p[0],p[1],47),e=a.project(p[0]+KP.ks/2,p[1]+KP.ks/2,47);const w=Math.max(34,2*Math.abs(e[0]-c[0])),h=Math.max(34,2*Math.abs(e[1]-c[1]));
+   if(k==='knob'){const c=a.project(KP.knob[0],KP.knob[1],74),e=a.project(KP.knob[0]+8,KP.knob[1],74);const r=Math.max(22,Math.hypot(e[0]-c[0],e[1]-c[1]));b.style.left=c[0]+'px';b.style.top=c[1]+'px';b.style.width=b.style.height=2*r+'px';continue}
+   const p=KP.keys[k],c=a.project(p[0],p[1],66),e=a.project(p[0]+KP.ks/2,p[1]+KP.ks/2,66);const w=Math.max(34,2*Math.abs(e[0]-c[0])),h=Math.max(34,2*Math.abs(e[1]-c[1]));
    b.style.left=c[0]+'px';b.style.top=c[1]+'px';b.style.width=w+'px';b.style.height=h+'px'}}
  K3.api=api;K3.on=true;
  K3.show=(cells,L)=>api.dyn((g,draw)=>draw(g,dynItems(cells,L)));
@@ -731,10 +731,10 @@ async function boot(){if(!window.WebGLRenderingContext||!window.DecompressionStr
  $('kp2d').hidden=true;$('bar3').hidden=false;K3.knob(S.v0/5);dKey='';render()}
 /* ===== keypad 2D (cadangan bila WebGL tidak ada) ===== */
 const D2={show:()=>{},knob:()=>{}};
-{const cv=$('kp2c'),X0=-33,Y1=59.5,WW=66,HH=49;let last=null,kv=0;const im=new Image();im.onload=()=>{if(!K3.on)draw()};im.src='3d/m100-front.webp';
+{const cv=$('kp2c'),X0=-25.5,Y1=53.7,WW=66,HH=50;let last=null,kv=0;
  const draw=()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);if(!r.width)return;cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);
   const g=cv.getContext('2d'),s=cv.width/WW;g.setTransform(s,0,0,-s,-X0*s,Y1*s);g.fillStyle='#e4e5df';g.fillRect(X0,Y1-HH,WW,HH);
-  if(im.complete&&im.naturalWidth){const q=im.naturalWidth/85.2;g.save();g.translate(X0,Y1);g.scale(1,-1);g.drawImage(im,(X0+42.6)*q,(73.5-Y1)*q,WW*q,HH*q,0,0,WW,HH);g.restore()}if(last)Body3D.drawItems(g,dynItems(last[0],last[1]));
+  Body3D.drawItems(g,Body3D.m100Items({}));if(last)Body3D.drawItems(g,dynItems(last[0],last[1]));
   const [kx,ky]=KP.knob;g.fillStyle='#ecede8';g.strokeStyle='#b9bbb5';g.lineWidth=.4;g.beginPath();g.arc(kx,ky,6.2,0,7);g.fill();g.stroke();
   const a=(.5-kv)*270*Math.PI/180+Math.PI/2;g.strokeStyle='#6d7174';g.lineWidth=.9;g.lineCap='round';g.beginPath();g.moveTo(kx+Math.cos(a)*2,ky+Math.sin(a)*2);g.lineTo(kx+Math.cos(a)*5.2,ky+Math.sin(a)*5.2);g.stroke();
   for(const b of document.querySelectorAll('#kp2d .ob')){const k=b.dataset.k,p=k==='knob'?KP.knob:KP.keys[k],w=k==='knob'?14:KP.ks;b.style.left=((p[0]-X0)/WW*100)+'%';b.style.top=((Y1-p[1])/HH*100)+'%';b.style.width=(w/WW*100)+'%';b.style.height=(w/HH*100)+'%'}};
@@ -747,7 +747,7 @@ for(const el of document.querySelectorAll('.stage,.kp2,.tb'))el.addEventListener
 {const AB={
  intro:'Simulator berbasis browser untuk belajar mengoperasikan inverter LS Electric seri M100 (LSLV-M100). Berjalan di komputer dan smartphone tanpa instalasi. Parameter, tampilan layar 7 segmen, dan urutan tombol mengikuti user manual M100 V2.3.',
  fitur:[
-  ['Keypad 3D','Body M100 frame A dari data CAD, panel dan label dari foto unit asli, dengan layar 7 segmen dan lampu SET, RUN, FWD, REV yang hidup. Enam tombol bisa ditekan dan volume bawaan bisa diputar. Model bisa diputar, dilihat tampak keypad atau tampak penuh.'],
+  ['Keypad 3D','Body M100 frame C dari data CAD dengan layar 7 segmen dan lampu SET, RUN, FWD, REV yang hidup. Enam tombol bisa ditekan dan volume bawaan bisa diputar. Model bisa diputar, dilihat tampak keypad atau tampak penuh.'],
   ['Layar dan menu','Grup Operasi (0.00, ACC, dEC, drv, Frq, MkW, MrC, MbF, FrM, IOv, Ftb, rtb, CUr, rPM, dCL, vOL, nOn, OGr). Grup dr, bA, Ad, Cn, In, OU, CM, AP, Pr, dan CF terbuka setelah OGr = 1. Edit per digit dengan MODE/SHIFT, simpan dengan ENT dua kali, jump code, dan inisialisasi lewat CF.93.'],
   ['6 model, 2 tipe I/O','0,1 sampai 2,2 kW, input 1 fasa 200–240 V. Standard I/O (P1–P3, Q1, satu relay) dan Advanced I/O (P1–P5, I2, dua relay, RS-485). Arus rating dan data motor menyesuaikan model.'],
   ['Motor','Motor induksi 4 kutub 220 V yang mengikuti MkW. MrC, bA.12 (slip), dan bA.14 (arus no-load) terisi otomatis. Rpm turun karena slip, arus dan daya poros dihitung dari torsi beban dan torsi akselerasi.'],
@@ -760,7 +760,7 @@ for(const el of document.querySelectorAll('.stage,.kp2,.tb'))el.addEventListener
   ['Motor dan beban','Torsi beban per aplikasi: konstan untuk konveyor dan hoist, sebanding kuadrat kecepatan untuk blower dan pompa, linear untuk mixer. Torsi akselerasi dari inersia rotor ditambah inersia beban.'],
   ['Trip','OCt saat arus melewati 200% arus rating inverter. OVt saat torsi regeneratif melewati 25% tanpa resistor braking. OLt mengikuti Pr.20–22 (aktif dari pabrik), EtH mengikuti Pr.40–43, IOL 150% selama 1 menit.'],
   ['PID','Output PID 100% sama dengan FrM. AP.22 adalah gain P dalam persen, AP.23 waktu integral. Sensor tekanan 0–10 V di V1 dengan AP.21 = 2 (nilai pabrik).']],
- catatan:['Simulator ini untuk pelatihan dan bukan perangkat lunak resmi LS Electric.','Arus, tegangan, batas OVt 25%, arus no-load, serta model pompa dan blower adalah perhitungan sederhana. Inverter nyata bisa berbeda.','Data motor 0,75, 1,5, dan 2,2 kW dari katalog IE3 Sumitomo SM Motor, dikonversi ke 220 V. Motor 0,1, 0,2, 0,4, dan 1,1 kW berupa perkiraan.','Model 3D memakai body frame A untuk semua kapasitas. Tutup atas dibentuk ulang dari foto, panel keypad dan label samping diambil dari foto unit LSLV0008M100-1E0FNS (0,75 kW). Bayangan dan warna body adalah perkiraan.','Fungsi 3-Wire, DC-Brake di terminal, 2nd Motor, RS-485, dan stall prevention tidak disimulasikan.']};
+ catatan:['Simulator ini untuk pelatihan dan bukan perangkat lunak resmi LS Electric.','Arus, tegangan, batas OVt 25%, arus no-load, serta model pompa dan blower adalah perhitungan sederhana. Inverter nyata bisa berbeda.','Data motor 0,75, 1,5, dan 2,2 kW dari katalog IE3 Sumitomo SM Motor, dikonversi ke 220 V. Motor 0,1, 0,2, 0,4, dan 1,1 kW berupa perkiraan.','Model 3D memakai body frame C (1,5–2,2 kW) untuk semua kapasitas. Tutup atas dan label di body digambar ulang secara sederhana dari foto. Warna LED layar merah adalah asumsi.','Fungsi 3-Wire, DC-Brake di terminal, 2nd Motor, RS-485, dan stall prevention tidak disimulasikan.']};
  const H=s=>esc(s);
  $('tentang').innerHTML=`<h2>Fitur dan cara kerja</h2><p class="lead">${H(AB.intro)}</p>
  <div class="ab"><div><h3>Fitur</h3><dl class="fl">${AB.fitur.map(([t,d])=>`<dt>${H(t)}</dt><dd>${H(d)}</dd>`).join('')}</dl></div>
